@@ -1,0 +1,96 @@
+.Main {
+  /* justify-content: center; */
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-width: 100vw;
+  min-height: 100vh;
+  /* background-color: lime; */
+}
+.Header {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  min-width: 100vw;
+  background-color: #edbe3e;
+  height: 100px;
+}
+.Header h1 {
+  color: #000;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+.Logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 40px;
+  position: absolute;
+  right: 16px;
+}
+.Logo1 {
+  right: 16px;
+}
+.Logo2 {
+  left: 16px;
+}
+.CardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 120px;
+  column-gap: 16px;
+  row-gap: 22px;
+}
+.Card {
+  width: 240px;
+  height: 120px;
+  border-radius: 8px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid gray;
+}
+.CardTop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #edbe3e;
+  height: 50%;
+  font-weight: bold;
+  font-size: larger;
+}
+.CardBot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  height: 50%;
+  font-size: 26px;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+.Footer {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  min-width: 100vw;
+  background-color: #edbe3e;
+  height: 300px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  position: absolute;
+  bottom: 0px;
+  column-gap: 62px;
+}
+.SocialLogo {
+  /* width: 60px; */
+  height: 50px;
+}
+.SocialBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+}
