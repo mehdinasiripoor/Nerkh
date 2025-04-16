@@ -20,6 +20,7 @@ function App() {
   // Effect hook that runs after component mounts
   useEffect(() => {
     getData();
+    get_date();
     const myInterval = setInterval(() => {
       getData();
     }, 30000);
@@ -80,6 +81,22 @@ function App() {
     return buy.toLocaleString("EN-US");
   };
 
+  const get_date = () => {
+    let today = new Date().toLocaleString('fa-IR');
+    console.log('Today is:',today);
+    return today;
+  }
+  const calculate_geram18_hobab = (ounceStr,usdStr,geram18Str) => {
+
+    const ounce = Number(ounceStr.replaceAll("/", "."))
+    const usd = Number(usdStr.replaceAll(",", ""))
+    const geram18 = Number(geram18Str.replaceAll(",", ""))
+    const world_price_18 = (((18*31.1035*ounce)/24) * usd) / 1000;
+    const hobab = geram18 - world_price_18 ;
+    // console.log('world_price_18',world_price_18,'geram18',geram18,'hobab',hobab);
+    return (Math.round(hobab)).toLocaleString("EN-US");
+  }
+
   // Conditional rendering based on loading state
   if (loading) {
     return (
@@ -100,13 +117,16 @@ function App() {
       <div className="Header">
         <h1>{"گالری طلای نصیری"}</h1>
         <img className="Logo Logo1" src={logo} />
-        <img className="Logo Logo2" src={logo} />
+        <div className="DateContainer">
+        {get_date()}
+        </div>
       </div>
       <div className="CardContainer">
         <CardView title={"هر گرم طلای ۱۸ عیار"} value={data?.geram18} />
         <CardView title={"هر گرم طلای ۲۴ عیار"} value={data?.geram24} />
         <CardView title={"خرید طلا"} value={cal_buy_price(data?.geram18)} />
         <CardView title={"انس"} value={data?.ounce} />
+        <CardView title={"حباب"} value={calculate_geram18_hobab(data?.ounce,data?.usd,data?.geram18)} />
         <CardView title={"سکه امامی"} value={data?.sekkejad} />
         <CardView title={"سکه نیم"} value={data?.sekkenim} />
         <CardView title={"سکه ربع"} value={data?.sekkerob} />
