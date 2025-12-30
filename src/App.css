@@ -13,38 +13,46 @@
   display: flex;
   min-width: 100vw;
   background-color: #edbe3e;
-  height: 100px;
+  height: 120px;
+
 }
 .Header h1 {
   color: #000;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+    margin-top: 50px;
+
 }
 .Logo {
   width: 80px;
   height: 80px;
   border-radius: 40px;
   position: absolute;
-  right: 16px;
+  /* right: 16px; */
 }
 .Logo1 {
-  right: 16px;
+  right: 64px;
+  margin-top: 16px;
 }
 .Logo2 {
   left: 16px;
 }
 .DateContainer {
   position: absolute;
-  left: 16px;
+  left: 64px;
   font-size: 20px;
   font-weight: 500;
+    margin-top: 16px;
+
 }
 .CardContainer {
   display: flex;
   flex-wrap: wrap;
-  padding: 72px;
+  padding-inline: 72px;
   column-gap: 16px;
   row-gap: 22px;
+  justify-content: center;
+  margin-top: 32px;
   /* margin-top: 30px; */
 }
 .Card {
@@ -73,9 +81,10 @@
   background-color: #fff;
   height: 50%;
   font-size: 32px;
-  font-weight: bold;
+  font-weight:900;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
 }
 .Footer {
   justify-content: center;
@@ -89,6 +98,7 @@
   position: absolute;
   bottom: 0px;
   column-gap: 62px;
+  padding-bottom: 8px;
 }
 .SocialLogo {
   /* width: 60px; */
