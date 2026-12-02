@@ -28,3 +28,10 @@ dist-ssr
 /.history/src/App_20250410152612.jsx
 /.history/src/App_20250410152710.jsx
 /.history/src/App_20250410152743.jsx
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

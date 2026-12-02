@@ -56,7 +56,7 @@ function App() {
             Referer: window.location.href, // Setting referer to current URL
             Origin: window.location.origin, // Setting origin to current origin
           },
-        }
+        },
       )
       .then((response) => {
         // Logging response data to debug console
@@ -80,7 +80,7 @@ function App() {
     const buy = Math.floor((val * 730) / 750);
     return buy.toLocaleString("EN-US");
   };
-    const cal_swap_price = (str) => {
+  const cal_swap_price = (str) => {
     const val = Number(str.replaceAll(",", ""));
     const buy = Math.floor((val * 740) / 750);
     return buy.toLocaleString("EN-US");
@@ -92,39 +92,36 @@ function App() {
     // return today;
     let now = new Date();
 
-let date = now.toLocaleDateString('fa-IR');
-let time = now.toLocaleTimeString('fa-IR');
+    let date = now.toLocaleDateString("fa-IR");
+    let time = now.toLocaleTimeString("fa-IR");
 
-let today = `📅 ${date}     🕒 ${time}`;
+    let today = `📅 ${date}     🕒 ${time}`;
 
-console.log('Today is:', today);
-return today;
-  }
-  const calculate_geram18_hobab = (ounceStr,usdStr,geram18Str) => {
+    console.log("Today is:", today);
+    return today;
+  };
+  const calculate_geram18_hobab = (ounceStr, usdStr, geram18Str) => {
     // const ounce = Number(ounceStr.replaceAll("/", "."))
     // const usd = Number(usdStr.replaceAll(",", ""))
     // const geram18 = Number(geram18Str.replaceAll(",", ""))
     // const world_price_18 = (((18*31.1035*ounce)/24) * usd) / 1000;
 
     // const ounce = Number(ounceStr);
-    const ounce = Number(ounceStr.replaceAll("/", "."))
+    const ounce = Number(ounceStr.replaceAll("/", "."));
 
     // const usd = Number(usdStr) - 1000;
     const usd = Number(usdStr.replaceAll(",", "")) - 1000;
     const geram18 = Number(geram18Str.replaceAll(",", ""));
 
     // const geram18 = Number(geram18Str)
-    const world_price_18 = (((18*31.1035*ounce)/24) * usd) / 1000;
+    const world_price_18 = (((18 * 31.1035 * ounce) / 24) * usd) / 1000;
 
-    console.log('big data://',usd,geram18,world_price_18);
-    
+    console.log("big data://", usd, geram18, world_price_18);
 
-
-
-    const hobab = geram18 - world_price_18 ;
+    const hobab = geram18 - world_price_18;
     // console.log('world_price_18',world_price_18,'geram18',geram18,'hobab',hobab);
-    return (Math.round(hobab)).toLocaleString("EN-US");
-  }
+    return Math.round(hobab).toLocaleString("EN-US");
+  };
 
   // Conditional rendering based on loading state
   if (loading) {
@@ -146,9 +143,7 @@ return today;
       <div className="Header">
         <h1>{"گالری طلای نصیری"}</h1>
         <img className="Logo Logo1" src={logo} />
-        <div className="DateContainer">
-        {get_date()}
-        </div>
+        <div className="DateContainer">{get_date()}</div>
       </div>
       <div className="CardContainer">
         <CardView title={"هر گرم طلای ۱۸ عیار"} value={data?.geram18} />
@@ -158,7 +153,14 @@ return today;
         <CardView title={"مظنه"} value={data?.bazartehran} />
 
         <CardView title={"انس"} value={data?.ounce} />
-        <CardView title={"حباب"} value={calculate_geram18_hobab(data?.ounce,data?.USDT_IRT,data?.geram18)} />
+        <CardView
+          title={"حباب"}
+          value={calculate_geram18_hobab(
+            data?.ounce,
+            data?.USDT_IRT,
+            data?.geram18,
+          )}
+        />
         <CardView title={"سکه امامی"} value={data?.sekkejad} />
         <CardView title={"سکه نیم"} value={data?.sekkenim} />
         <CardView title={"سکه ربع"} value={data?.sekkerob} />
