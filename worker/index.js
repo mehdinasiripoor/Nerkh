@@ -3,20 +3,25 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api/")) {
-      // /api/xyz  ->  https://www.tala.ir/xyz
       const target = new URL(
         url.pathname.replace(/^\/api/, "") + url.search,
         "https://www.tala.ir",
       );
 
-      const proxied = new Request(target, request);
-      proxied.headers.set("Host", "www.tala.ir");
+      const headers = new Headers({
+        "User-Agent":
+          request.headers.get("User-Agent") ||
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+        Accept: "application/json, text/plain, */*",
+        "Accept-Language": "fa,en-US;q=0.9,en;q=0.8",
+        Referer: "https://www.tala.ir/",
+        Origin: "https://www.tala.ir",
+      });
 
-      const response = await fetch(proxied);
+      const response = await fetch(target, { method: "GET", headers });
 
-      // Optional: allow your own app to read the response
       const res = new Response(response.body, response);
-      res.headers.set("Access-Control-Allow-Origin", url.origin);
+      res.headers.set("Cache-Control", "no-store");
       return res;
     }
 
